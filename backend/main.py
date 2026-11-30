@@ -26,6 +26,7 @@ from backend.report_builder import (
     export_report_to_xlsx,
     generate_structured_report,
 )
+from backend.ppt_builder import build_presentation_bytes
 
 FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
 
@@ -275,6 +276,17 @@ def download_report(report_id: str, fmt: str):
             headers={"Content-Disposition": f'attachment; filename="{report_id}.json"'},
         )
     raise HTTPException(status_code=400, detail="Supported formats: docx, xlsx, json")
+
+
+@app.get("/api/presentation/download")
+def download_presentation():
+    """Generate and download the 4-slide CMPDI/CIL executive PPTX deck."""
+    buf = build_presentation_bytes(ML_ENGINE.model_metrics)
+    return StreamingResponse(
+        buf,
+        media_type="application/vnd.openxmlformats-officedocument.presentationml.presentation",
+        headers={"Content-Disposition": 'attachment; filename="CMPDI_CIL_AI_Presentation.pptx"'},
+    )
 
 
 if FRONTEND_DIR.exists():
