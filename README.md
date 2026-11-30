@@ -1,5 +1,8 @@
 # AI-Powered Geological, Mining & Reporting Solution for CMPDI / CIL Subsidiaries
 
+> **Live Demo**: [https://ai-powered-geological-mining-r9k9.vercel.app/](https://ai-powered-geological-mining-r9k9.vercel.app/)  
+> **Live API Docs (Swagger)**: [https://ai-powered-geological-mining-r9k9.vercel.app/docs](https://ai-powered-geological-mining-r9k9.vercel.app/docs)
+
 An end-to-end, offline-capable AI & Machine Learning platform built for **CMPDI (Central Mine Planning & Design Institute Ltd.)** and **Coal India Limited (CIL)** subsidiaries (`BCCL`, `ECL`, `CCL`, `SECL`, `MCL`, `NCL`, `WCL`).
 
 It automates **Geological Exploration Reports (GR)**, **Mining Operations & Stripping Ratio Reports**, **Mine Safety & DGMS (CMR 2017) Compliance Reports**, and **Environmental (ESG) Reports**—complete with live **Word (`.docx`)**, **Excel (`.xlsx`)**, **JSON**, and **Print/PDF** export.
