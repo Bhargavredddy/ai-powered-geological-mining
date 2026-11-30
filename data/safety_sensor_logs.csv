@@ -1,0 +1,201 @@
+sensor_id,subsidiary,block_name,mine_type,rmr_score,methane_pct,co_ppm,depth_m,water_seepage_lpm,slope_angle_deg,risk_level
+SNS-ECL-001,ECL,Rajmahal Exp-III,Opencast,58.6,0.19,26.2,180.5,10.0,28.9,Low
+SNS-CCL-002,CCL,Magadh-Sanghmitra,Opencast,55.9,0.25,1.0,46.0,531.1,46.6,Low
+SNS-SECL-003,SECL,Kusmunda East,Opencast,55.0,0.03,13.5,45.6,408.5,31.8,Low
+SNS-MCL-004,MCL,Bhubaneswari Block,Opencast,67.2,0.03,13.7,58.9,613.4,38.7,Low
+SNS-NCL-005,NCL,Nigahi West,Opencast,47.6,0.03,5.0,137.4,419.1,43.7,Low
+SNS-WCL-006,WCL,Penganga Block,Underground,86.1,0.4,7.8,179.0,467.8,37.6,Low
+SNS-BCCL-007,BCCL,Moonidih Sector-A,Opencast,52.3,0.03,9.7,158.8,498.4,44.6,Low
+SNS-ECL-008,ECL,Sonepur Bazari,Underground,44.0,0.43,12.3,256.4,529.1,29.9,High
+SNS-CCL-009,CCL,Amrapali Block,Opencast,64.2,0.01,1.8,157.3,10.0,37.3,Low
+SNS-SECL-010,SECL,Gevra Mega Block,Opencast,46.9,0.03,4.0,222.1,112.2,48.2,Low
+SNS-MCL-011,MCL,Lakhanpur Sector,Opencast,28.8,0.42,23.2,154.0,490.7,46.7,Critical
+SNS-NCL-012,NCL,Jayant Expansion,Opencast,48.8,0.08,6.8,95.7,13.8,30.4,Low
+SNS-WCL-013,WCL,Umrer Sector-B,Opencast,40.2,0.07,28.1,161.8,217.5,41.3,High
+SNS-BCCL-014,BCCL,Jharia Block-II,Underground,63.4,0.09,1.5,190.4,232.9,24.8,Low
+SNS-ECL-015,ECL,Rajmahal Exp-III,Opencast,36.1,0.04,4.2,110.9,435.4,43.8,High
+SNS-CCL-016,CCL,Magadh-Sanghmitra,Opencast,64.0,0.03,2.2,104.0,10.0,27.7,Low
+SNS-SECL-017,SECL,Kusmunda East,Opencast,34.2,0.18,11.1,42.1,229.2,51.0,High
+SNS-MCL-018,MCL,Bhubaneswari Block,Opencast,48.7,0.06,11.7,94.6,92.0,37.1,Low
+SNS-NCL-019,NCL,Nigahi West,Opencast,66.6,0.02,3.4,127.8,177.4,27.7,Low
+SNS-WCL-020,WCL,Penganga Block,Underground,55.1,0.49,12.9,241.6,704.4,26.0,Medium
+SNS-BCCL-021,BCCL,Moonidih Sector-A,Opencast,38.6,0.03,1.0,211.9,520.4,43.0,High
+SNS-ECL-022,ECL,Sonepur Bazari,Underground,75.9,0.87,8.9,170.5,226.4,16.3,High
+SNS-CCL-023,CCL,Amrapali Block,Opencast,63.5,0.01,59.7,33.8,395.2,47.1,Critical
+SNS-SECL-024,SECL,Gevra Mega Block,Opencast,84.0,0.02,17.8,35.8,10.0,42.3,Low
+SNS-MCL-025,MCL,Lakhanpur Sector,Opencast,41.8,0.04,6.7,99.4,575.8,41.3,High
+SNS-NCL-026,NCL,Jayant Expansion,Opencast,51.6,0.27,1.8,73.5,307.1,55.0,Medium
+SNS-WCL-027,WCL,Umrer Sector-B,Opencast,56.0,0.02,14.8,21.1,88.4,33.8,Low
+SNS-BCCL-028,BCCL,Jharia Block-II,Underground,85.9,0.61,3.9,172.3,543.6,31.3,Medium
+SNS-ECL-029,ECL,Rajmahal Exp-III,Opencast,51.7,0.04,14.7,143.5,210.8,29.6,Low
+SNS-CCL-030,CCL,Magadh-Sanghmitra,Opencast,34.8,0.08,15.6,122.0,291.5,42.4,High
+SNS-SECL-031,SECL,Kusmunda East,Opencast,73.6,0.18,31.1,193.0,422.9,53.1,Medium
+SNS-MCL-032,MCL,Bhubaneswari Block,Opencast,56.7,0.2,11.5,233.8,733.7,38.5,Medium
+SNS-NCL-033,NCL,Nigahi West,Opencast,48.3,0.02,38.2,215.4,105.3,45.5,Medium
+SNS-WCL-034,WCL,Penganga Block,Underground,48.1,0.35,2.2,265.3,657.8,28.8,Medium
+SNS-BCCL-035,BCCL,Moonidih Sector-A,Opencast,63.7,0.01,7.5,46.8,27.5,32.5,Low
+SNS-ECL-036,ECL,Sonepur Bazari,Underground,49.0,0.24,19.0,242.3,203.8,25.2,Medium
+SNS-CCL-037,CCL,Amrapali Block,Opencast,69.0,0.1,12.7,98.4,153.0,38.1,Low
+SNS-SECL-038,SECL,Gevra Mega Block,Opencast,57.6,0.1,4.8,116.8,374.8,61.4,Medium
+SNS-MCL-039,MCL,Lakhanpur Sector,Opencast,82.2,0.11,32.7,20.0,178.2,42.7,Low
+SNS-NCL-040,NCL,Jayant Expansion,Opencast,72.1,0.15,7.1,20.0,281.0,31.0,Low
+SNS-WCL-041,WCL,Umrer Sector-B,Opencast,46.1,0.04,2.7,102.9,10.0,27.5,Low
+SNS-BCCL-042,BCCL,Jharia Block-II,Underground,85.9,0.33,5.6,377.8,1017.2,18.0,Medium
+SNS-ECL-043,ECL,Rajmahal Exp-III,Opencast,48.5,0.01,5.2,36.0,261.1,46.6,Low
+SNS-CCL-044,CCL,Magadh-Sanghmitra,Opencast,60.5,0.1,2.2,20.0,262.8,37.7,Low
+SNS-SECL-045,SECL,Kusmunda East,Opencast,57.5,0.02,17.8,186.0,357.3,43.0,Low
+SNS-MCL-046,MCL,Bhubaneswari Block,Opencast,54.8,0.23,6.0,133.7,296.7,57.8,Medium
+SNS-NCL-047,NCL,Nigahi West,Opencast,77.6,0.06,1.0,26.6,605.9,42.2,Low
+SNS-WCL-048,WCL,Penganga Block,Underground,61.2,0.08,2.7,274.1,53.5,24.0,Low
+SNS-BCCL-049,BCCL,Moonidih Sector-A,Opencast,58.0,0.14,12.1,102.2,259.5,41.3,Low
+SNS-ECL-050,ECL,Sonepur Bazari,Underground,76.1,0.25,3.9,253.2,391.0,24.8,Low
+SNS-CCL-051,CCL,Amrapali Block,Opencast,27.6,0.03,1.2,20.0,527.3,37.2,Critical
+SNS-SECL-052,SECL,Gevra Mega Block,Opencast,53.1,0.05,4.4,207.5,459.8,54.7,Medium
+SNS-MCL-053,MCL,Lakhanpur Sector,Opencast,71.7,0.05,31.6,142.9,518.7,37.5,Medium
+SNS-NCL-054,NCL,Jayant Expansion,Opencast,55.0,0.04,14.3,21.6,507.8,38.4,Low
+SNS-WCL-055,WCL,Umrer Sector-B,Opencast,71.6,0.01,27.0,164.8,10.0,39.4,Low
+SNS-BCCL-056,BCCL,Jharia Block-II,Underground,36.4,0.18,12.9,287.8,152.3,19.4,High
+SNS-ECL-057,ECL,Rajmahal Exp-III,Opencast,54.5,0.22,1.0,133.4,597.3,45.2,Low
+SNS-CCL-058,CCL,Magadh-Sanghmitra,Opencast,19.6,0.08,23.0,141.0,707.9,22.5,Critical
+SNS-SECL-059,SECL,Kusmunda East,Opencast,45.1,0.01,6.0,220.7,408.4,47.2,Medium
+SNS-MCL-060,MCL,Bhubaneswari Block,Opencast,45.4,0.18,1.5,127.5,376.3,42.3,Low
+SNS-NCL-061,NCL,Nigahi West,Opencast,41.0,0.05,2.3,138.8,560.0,31.0,High
+SNS-WCL-062,WCL,Penganga Block,Underground,52.1,0.1,14.8,178.3,368.6,35.2,Low
+SNS-BCCL-063,BCCL,Moonidih Sector-A,Opencast,54.2,0.09,8.3,173.1,453.0,59.8,Medium
+SNS-ECL-064,ECL,Sonepur Bazari,Underground,50.9,0.06,13.1,205.7,345.9,39.1,Low
+SNS-CCL-065,CCL,Amrapali Block,Opencast,30.0,0.18,31.0,50.4,425.5,44.5,Critical
+SNS-SECL-066,SECL,Gevra Mega Block,Opencast,58.1,0.02,4.7,144.5,488.5,41.2,Low
+SNS-MCL-067,MCL,Lakhanpur Sector,Opencast,65.4,0.08,1.0,57.1,276.9,41.7,Low
+SNS-NCL-068,NCL,Jayant Expansion,Opencast,66.3,0.31,24.0,90.1,291.8,47.1,Medium
+SNS-WCL-069,WCL,Umrer Sector-B,Opencast,24.1,0.49,3.9,20.0,157.2,46.4,Critical
+SNS-BCCL-070,BCCL,Jharia Block-II,Underground,49.7,0.71,24.8,339.6,303.4,39.5,High
+SNS-ECL-071,ECL,Rajmahal Exp-III,Opencast,55.4,0.09,2.8,20.0,106.8,37.0,Low
+SNS-CCL-072,CCL,Magadh-Sanghmitra,Opencast,66.1,0.09,5.2,139.5,70.3,44.0,Low
+SNS-SECL-073,SECL,Kusmunda East,Opencast,52.0,0.05,3.9,64.6,191.9,30.9,Low
+SNS-MCL-074,MCL,Bhubaneswari Block,Opencast,44.2,0.07,37.3,134.6,406.9,51.2,High
+SNS-NCL-075,NCL,Nigahi West,Opencast,48.9,0.27,3.4,85.1,587.5,43.3,Low
+SNS-WCL-076,WCL,Penganga Block,Underground,52.0,0.14,2.9,395.8,336.7,29.4,Low
+SNS-BCCL-077,BCCL,Moonidih Sector-A,Opencast,70.1,0.03,11.2,108.1,395.3,32.9,Low
+SNS-ECL-078,ECL,Sonepur Bazari,Underground,30.2,0.31,8.8,205.6,249.6,44.5,High
+SNS-CCL-079,CCL,Amrapali Block,Opencast,70.6,0.04,1.0,79.5,251.8,41.6,Low
+SNS-SECL-080,SECL,Gevra Mega Block,Opencast,63.3,0.25,3.5,24.4,321.5,62.1,Medium
+SNS-MCL-081,MCL,Lakhanpur Sector,Opencast,57.3,0.18,2.1,153.6,306.4,38.6,Low
+SNS-NCL-082,NCL,Jayant Expansion,Opencast,42.3,0.04,13.0,159.9,580.5,43.1,Medium
+SNS-WCL-083,WCL,Umrer Sector-B,Opencast,49.7,0.07,4.1,180.2,10.0,37.1,Low
+SNS-BCCL-084,BCCL,Jharia Block-II,Underground,24.1,1.3,7.5,307.1,147.3,15.2,Critical
+SNS-ECL-085,ECL,Rajmahal Exp-III,Opencast,18.0,0.17,4.7,144.9,10.0,37.5,Critical
+SNS-CCL-086,CCL,Magadh-Sanghmitra,Opencast,55.5,0.01,4.1,135.8,480.4,34.1,Low
+SNS-SECL-087,SECL,Kusmunda East,Opencast,67.5,0.05,3.9,215.3,213.8,52.4,Low
+SNS-MCL-088,MCL,Bhubaneswari Block,Opencast,56.0,0.09,17.1,82.9,94.1,36.2,Low
+SNS-NCL-089,NCL,Nigahi West,Opencast,60.8,0.05,10.5,69.6,595.5,19.6,Low
+SNS-WCL-090,WCL,Penganga Block,Underground,42.2,0.19,36.9,258.6,277.0,25.8,High
+SNS-BCCL-091,BCCL,Moonidih Sector-A,Opencast,51.6,0.01,2.7,163.0,479.0,43.3,Low
+SNS-ECL-092,ECL,Sonepur Bazari,Underground,62.3,0.49,11.7,233.5,246.3,21.6,Medium
+SNS-CCL-093,CCL,Amrapali Block,Opencast,38.5,0.04,1.6,104.7,400.2,40.4,High
+SNS-SECL-094,SECL,Gevra Mega Block,Opencast,42.5,0.08,6.3,98.0,163.3,44.7,Low
+SNS-MCL-095,MCL,Lakhanpur Sector,Opencast,56.8,0.04,1.0,129.7,104.1,41.6,Low
+SNS-NCL-096,NCL,Jayant Expansion,Opencast,32.2,0.05,16.0,91.1,407.2,19.5,High
+SNS-WCL-097,WCL,Umrer Sector-B,Opencast,36.7,0.04,37.9,163.6,799.4,30.0,High
+SNS-BCCL-098,BCCL,Jharia Block-II,Underground,41.4,0.59,5.4,148.3,379.8,43.5,High
+SNS-ECL-099,ECL,Rajmahal Exp-III,Opencast,29.2,0.01,43.2,71.0,515.0,42.1,Critical
+SNS-CCL-100,CCL,Magadh-Sanghmitra,Opencast,27.4,0.04,7.0,205.6,169.4,34.6,Critical
+SNS-SECL-101,SECL,Kusmunda East,Opencast,62.1,0.19,1.0,20.0,449.1,31.2,Low
+SNS-MCL-102,MCL,Bhubaneswari Block,Opencast,57.5,0.05,17.3,49.5,12.2,46.1,Low
+SNS-NCL-103,NCL,Nigahi West,Opencast,57.6,0.01,2.5,77.0,327.7,42.3,Low
+SNS-WCL-104,WCL,Penganga Block,Underground,44.7,0.03,28.6,209.1,647.0,19.2,Medium
+SNS-BCCL-105,BCCL,Moonidih Sector-A,Opencast,18.0,0.03,33.5,79.6,10.0,37.4,Critical
+SNS-ECL-106,ECL,Sonepur Bazari,Underground,49.7,0.45,11.7,283.5,445.9,15.3,Medium
+SNS-CCL-107,CCL,Amrapali Block,Opencast,64.5,0.07,2.2,156.1,10.0,41.4,Low
+SNS-SECL-108,SECL,Gevra Mega Block,Opencast,48.1,0.05,3.8,235.1,55.1,45.0,Low
+SNS-MCL-109,MCL,Lakhanpur Sector,Opencast,58.8,0.03,23.9,200.9,242.3,25.6,Low
+SNS-NCL-110,NCL,Jayant Expansion,Opencast,53.7,0.11,12.8,103.9,10.0,26.3,Low
+SNS-WCL-111,WCL,Umrer Sector-B,Opencast,61.2,0.11,13.4,168.9,385.4,33.9,Low
+SNS-BCCL-112,BCCL,Jharia Block-II,Underground,34.2,0.11,1.9,418.7,420.8,31.3,High
+SNS-ECL-113,ECL,Rajmahal Exp-III,Opencast,51.5,0.01,14.4,203.9,194.9,36.3,Low
+SNS-CCL-114,CCL,Magadh-Sanghmitra,Opencast,46.8,0.05,1.3,75.6,218.1,42.7,Low
+SNS-SECL-115,SECL,Kusmunda East,Opencast,50.3,0.01,81.3,51.3,10.0,31.8,Critical
+SNS-MCL-116,MCL,Bhubaneswari Block,Opencast,40.3,0.03,11.6,91.6,72.6,39.5,High
+SNS-NCL-117,NCL,Nigahi West,Opencast,69.7,0.13,5.3,151.9,266.8,45.5,Low
+SNS-WCL-118,WCL,Penganga Block,Underground,53.8,0.04,13.1,239.1,269.4,17.7,Low
+SNS-BCCL-119,BCCL,Moonidih Sector-A,Opencast,30.5,0.06,20.1,33.3,296.9,49.6,High
+SNS-ECL-120,ECL,Sonepur Bazari,Underground,19.8,0.74,6.4,349.6,387.8,34.5,Critical
+SNS-CCL-121,CCL,Amrapali Block,Opencast,36.9,0.17,7.6,114.4,451.7,38.4,High
+SNS-SECL-122,SECL,Gevra Mega Block,Opencast,58.2,0.01,1.0,170.5,10.0,20.9,Low
+SNS-MCL-123,MCL,Lakhanpur Sector,Opencast,69.0,0.15,27.7,20.0,343.8,47.9,Low
+SNS-NCL-124,NCL,Jayant Expansion,Opencast,81.0,0.01,45.3,43.0,322.7,37.5,Medium
+SNS-WCL-125,WCL,Umrer Sector-B,Opencast,38.8,0.06,5.4,40.9,525.2,45.4,High
+SNS-BCCL-126,BCCL,Jharia Block-II,Underground,60.6,0.22,5.5,295.5,472.9,30.9,Low
+SNS-ECL-127,ECL,Rajmahal Exp-III,Opencast,27.2,0.01,2.8,20.0,723.6,54.7,Critical
+SNS-CCL-128,CCL,Magadh-Sanghmitra,Opencast,74.4,0.24,12.6,110.9,368.7,30.7,Low
+SNS-SECL-129,SECL,Kusmunda East,Opencast,60.0,0.01,15.7,106.2,300.9,55.3,Low
+SNS-MCL-130,MCL,Bhubaneswari Block,Opencast,67.4,0.03,29.6,113.3,271.3,30.8,Low
+SNS-NCL-131,NCL,Nigahi West,Opencast,51.7,0.01,15.8,148.3,413.9,24.8,Low
+SNS-WCL-132,WCL,Penganga Block,Underground,52.2,0.35,1.0,316.9,329.3,20.8,Low
+SNS-BCCL-133,BCCL,Moonidih Sector-A,Opencast,37.7,0.11,12.9,206.5,584.0,38.9,High
+SNS-ECL-134,ECL,Sonepur Bazari,Underground,35.3,0.51,18.2,224.8,181.3,30.1,High
+SNS-CCL-135,CCL,Amrapali Block,Opencast,46.4,0.01,12.4,79.9,378.6,42.3,Low
+SNS-SECL-136,SECL,Gevra Mega Block,Opencast,36.9,0.06,1.2,22.8,10.0,24.2,High
+SNS-MCL-137,MCL,Lakhanpur Sector,Opencast,54.4,0.01,12.4,201.1,10.0,43.4,Low
+SNS-NCL-138,NCL,Jayant Expansion,Opencast,77.4,0.01,23.8,53.5,105.4,37.2,Low
+SNS-WCL-139,WCL,Umrer Sector-B,Opencast,75.4,0.03,1.0,252.9,328.5,54.9,Low
+SNS-BCCL-140,BCCL,Jharia Block-II,Underground,52.6,0.35,9.6,478.4,524.3,22.0,Medium
+SNS-ECL-141,ECL,Rajmahal Exp-III,Opencast,68.5,0.28,19.0,178.1,327.5,42.4,Low
+SNS-CCL-142,CCL,Magadh-Sanghmitra,Opencast,54.2,0.04,1.2,20.0,480.0,31.7,Low
+SNS-SECL-143,SECL,Kusmunda East,Opencast,32.4,0.32,18.6,58.0,519.4,28.6,High
+SNS-MCL-144,MCL,Bhubaneswari Block,Opencast,47.9,0.14,10.4,130.9,78.1,46.2,Low
+SNS-NCL-145,NCL,Nigahi West,Opencast,54.9,0.03,6.9,109.1,267.0,39.1,Low
+SNS-WCL-146,WCL,Penganga Block,Underground,53.6,0.07,8.7,158.0,389.3,38.6,Low
+SNS-BCCL-147,BCCL,Moonidih Sector-A,Opencast,47.5,0.01,8.2,47.5,186.1,36.5,Low
+SNS-ECL-148,ECL,Sonepur Bazari,Underground,54.6,0.07,2.9,189.3,113.0,32.1,Low
+SNS-CCL-149,CCL,Amrapali Block,Opencast,31.0,0.06,15.2,98.9,701.2,34.7,High
+SNS-SECL-150,SECL,Gevra Mega Block,Opencast,84.9,0.17,1.6,115.2,61.7,33.6,Low
+SNS-MCL-151,MCL,Lakhanpur Sector,Opencast,60.0,0.01,3.6,184.1,597.8,52.2,Low
+SNS-NCL-152,NCL,Jayant Expansion,Opencast,61.9,0.06,14.0,86.2,111.9,41.0,Low
+SNS-WCL-153,WCL,Umrer Sector-B,Opencast,45.4,0.06,2.7,97.3,419.3,38.0,Low
+SNS-BCCL-154,BCCL,Jharia Block-II,Underground,55.1,0.01,21.7,263.2,461.5,18.2,Low
+SNS-ECL-155,ECL,Rajmahal Exp-III,Opencast,52.7,0.01,3.7,125.9,532.7,44.2,Low
+SNS-CCL-156,CCL,Magadh-Sanghmitra,Opencast,72.0,0.03,4.4,135.2,10.0,43.3,Low
+SNS-SECL-157,SECL,Kusmunda East,Opencast,18.0,0.1,5.6,145.8,41.0,33.9,Critical
+SNS-MCL-158,MCL,Bhubaneswari Block,Opencast,74.6,0.27,13.9,109.9,417.9,53.7,Medium
+SNS-NCL-159,NCL,Nigahi West,Opencast,56.0,0.09,15.5,107.3,10.0,37.8,Low
+SNS-WCL-160,WCL,Penganga Block,Underground,42.9,0.16,1.5,218.8,294.5,29.9,Medium
+SNS-BCCL-161,BCCL,Moonidih Sector-A,Opencast,63.3,0.04,33.1,192.9,221.0,28.0,Low
+SNS-ECL-162,ECL,Sonepur Bazari,Underground,60.7,0.84,9.5,257.2,496.5,31.2,High
+SNS-CCL-163,CCL,Amrapali Block,Opencast,63.5,0.06,33.6,87.3,204.1,47.4,Low
+SNS-SECL-164,SECL,Gevra Mega Block,Opencast,76.2,0.06,15.0,101.8,404.7,46.5,Low
+SNS-MCL-165,MCL,Lakhanpur Sector,Opencast,55.8,0.2,15.8,105.6,145.0,36.5,Low
+SNS-NCL-166,NCL,Jayant Expansion,Opencast,63.5,0.09,8.8,160.3,230.0,46.4,Low
+SNS-WCL-167,WCL,Umrer Sector-B,Opencast,59.7,0.04,2.7,72.4,10.0,31.1,Low
+SNS-BCCL-168,BCCL,Jharia Block-II,Underground,38.7,0.02,7.0,214.7,468.7,30.9,High
+SNS-ECL-169,ECL,Rajmahal Exp-III,Opencast,58.7,0.04,7.0,20.0,232.5,21.5,Low
+SNS-CCL-170,CCL,Magadh-Sanghmitra,Opencast,54.5,0.11,11.4,199.1,368.7,35.7,Low
+SNS-SECL-171,SECL,Kusmunda East,Opencast,61.3,0.03,23.0,184.0,186.1,46.8,Low
+SNS-MCL-172,MCL,Bhubaneswari Block,Opencast,64.2,0.06,7.6,162.4,344.5,33.5,Low
+SNS-NCL-173,NCL,Nigahi West,Opencast,41.1,0.18,11.1,38.3,425.0,29.4,High
+SNS-WCL-174,WCL,Penganga Block,Underground,50.9,0.25,3.0,136.7,673.3,29.3,Low
+SNS-BCCL-175,BCCL,Moonidih Sector-A,Opencast,60.2,0.07,17.6,98.5,669.0,36.1,Low
+SNS-ECL-176,ECL,Sonepur Bazari,Underground,71.0,0.27,1.0,159.6,429.2,40.3,Low
+SNS-CCL-177,CCL,Amrapali Block,Opencast,52.8,0.08,5.1,92.8,10.0,32.2,Low
+SNS-SECL-178,SECL,Gevra Mega Block,Opencast,57.4,0.02,8.7,66.0,664.5,42.1,Low
+SNS-MCL-179,MCL,Lakhanpur Sector,Opencast,51.7,0.12,8.0,118.3,222.0,28.1,Low
+SNS-NCL-180,NCL,Jayant Expansion,Opencast,30.8,0.01,6.1,65.3,322.0,46.8,High
+SNS-WCL-181,WCL,Umrer Sector-B,Opencast,56.7,0.15,1.0,147.1,553.7,50.6,Low
+SNS-BCCL-182,BCCL,Jharia Block-II,Underground,71.0,0.15,1.7,279.0,56.6,34.0,Low
+SNS-ECL-183,ECL,Rajmahal Exp-III,Opencast,33.7,0.09,12.3,173.0,677.0,37.7,High
+SNS-CCL-184,CCL,Magadh-Sanghmitra,Opencast,36.7,0.17,1.0,115.9,592.1,36.9,High
+SNS-SECL-185,SECL,Kusmunda East,Opencast,59.3,0.01,1.0,110.2,140.0,38.0,Low
+SNS-MCL-186,MCL,Bhubaneswari Block,Opencast,51.2,0.07,19.0,102.6,261.5,22.2,Low
+SNS-NCL-187,NCL,Nigahi West,Opencast,40.6,0.06,20.5,213.6,280.4,51.0,High
+SNS-WCL-188,WCL,Penganga Block,Underground,54.9,0.12,9.1,240.3,732.5,15.0,Low
+SNS-BCCL-189,BCCL,Moonidih Sector-A,Opencast,24.0,0.02,14.9,161.8,433.5,36.7,Critical
+SNS-ECL-190,ECL,Sonepur Bazari,Underground,69.3,0.12,12.4,312.2,385.4,23.2,Low
+SNS-CCL-191,CCL,Amrapali Block,Opencast,64.5,0.05,11.5,220.5,10.0,27.9,Low
+SNS-SECL-192,SECL,Gevra Mega Block,Opencast,36.2,0.23,11.9,20.0,83.6,32.7,High
+SNS-MCL-193,MCL,Lakhanpur Sector,Opencast,88.0,0.2,1.0,82.7,44.2,23.8,Low
+SNS-NCL-194,NCL,Jayant Expansion,Opencast,52.2,0.09,6.1,20.0,137.1,41.3,Low
+SNS-WCL-195,WCL,Umrer Sector-B,Opencast,59.5,0.09,3.2,174.1,127.9,45.4,Low
+SNS-BCCL-196,BCCL,Jharia Block-II,Underground,53.8,0.17,8.5,267.4,467.1,26.8,Low
+SNS-ECL-197,ECL,Rajmahal Exp-III,Opencast,77.0,0.04,37.6,166.3,784.1,56.7,High
+SNS-CCL-198,CCL,Magadh-Sanghmitra,Opencast,35.6,0.14,4.7,30.6,10.0,35.9,High
+SNS-SECL-199,SECL,Kusmunda East,Opencast,60.3,0.05,12.6,59.4,149.0,32.5,Low
+SNS-MCL-200,MCL,Bhubaneswari Block,Opencast,88.0,0.04,6.8,73.3,275.4,33.9,Low

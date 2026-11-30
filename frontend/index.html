@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMPDI / CIL — AI Geological & Mining Reporting Suite</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">CIL</div>
+        <div>
+          <h1>CMPDI &amp; CIL AI Reporting Platform</h1>
+          <p>Geological Exploration, Mining Operations, DGMS Safety &amp; ESG Intelligence</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <label class="control-label">
+          Subsidiary Scope:
+          <select id="globalSubsidiary">
+            <option value="ALL">All CIL Subsidiaries (Consolidated)</option>
+            <option value="CMPDI">CMPDI — Exploration &amp; Planning</option>
+            <option value="MCL">MCL — Talcher &amp; Ib Valley</option>
+            <option value="SECL">SECL — Korba &amp; Gevra</option>
+            <option value="NCL">NCL — Singrauli</option>
+            <option value="CCL">CCL — North Karanpura</option>
+            <option value="BCCL">BCCL — Jharia Coking</option>
+            <option value="ECL">ECL — Raniganj</option>
+            <option value="WCL">WCL — Wardha Valley</option>
+          </select>
+        </label>
+        <span id="healthBadge" class="status-pill">Connecting...</span>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="overview">1. Command Dashboard</button>
+      <button class="tab-btn" data-tab="reports">2. Automated Report Generator</button>
+      <button class="tab-btn" data-tab="ml-lab">3. AI / ML Prediction Lab</button>
+      <button class="tab-btn" data-tab="data-hub">4. Borehole &amp; CSV Ingestion</button>
+      <button class="tab-btn" data-tab="copilot">5. AI Copilot &amp; Architecture</button>
+    </nav>
+
+    <!-- TAB 1: OVERVIEW -->
+    <main id="tab-overview" class="tab-panel active">
+      <section class="kpi-grid" id="overviewKpis"></section>
+
+      <section class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h3>Quarterly Coal Production (MT) &amp; Overburden (Mm³)</h3>
+            <span class="tag">12-Quarter Trend</span>
+          </div>
+          <div id="prodChart" class="chart-box"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Coal Grade Distribution (Ministry of Coal G1–G17)</h3>
+            <span class="tag">GCV Classification</span>
+          </div>
+          <div id="gradeChart" class="chart-box"></div>
+        </div>
+      </section>
+
+      <section class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h3>Ash % vs Gross Calorific Value (kcal/kg)</h3>
+            <span class="tag">Borehole Correlation</span>
+          </div>
+          <div id="scatterChart" class="chart-box"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Mine Safety Risk Tiers (CMR 2017 + RandomForest)</h3>
+            <span class="tag">Sensor Monitoring</span>
+          </div>
+          <div id="riskChart" class="chart-box"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h3>CIL Subsidiaries Directory</h3>
+          <span class="tag">Click any subsidiary to filter</span>
+        </div>
+        <div id="subsidiaryCards" class="sub-grid"></div>
+      </section>
+    </main>
+
+    <!-- TAB 2: REPORT GENERATOR -->
+    <main id="tab-reports" class="tab-panel">
+      <div class="report-layout">
+        <aside class="card report-form-card">
+          <h3>Configure CMPDI / CIL Report</h3>
+          <form id="reportForm">
+            <label>
+              Report Template
+              <select id="repType">
+                <option value="geological">Geological Exploration Report (GR / UNFC)</option>
+                <option value="operations">Mining Operations &amp; Production Report</option>
+                <option value="safety">Mine Safety &amp; DGMS Compliance Report</option>
+                <option value="environmental">Environmental &amp; Land Reclamation (ESG)</option>
+              </select>
+            </label>
+
+            <label>
+              Target Subsidiary
+              <select id="repSubsidiary">
+                <option value="ALL">All CIL Subsidiaries</option>
+                <option value="CMPDI">CMPDI</option>
+                <option value="MCL">MCL</option>
+                <option value="SECL">SECL</option>
+                <option value="NCL">NCL</option>
+                <option value="CCL">CCL</option>
+                <option value="BCCL">BCCL</option>
+                <option value="ECL">ECL</option>
+                <option value="WCL">WCL</option>
+              </select>
+            </label>
+
+            <label>
+              Prepared By (Geologist / Officer)
+              <input type="text" id="repAuthor" value="CMPDI AI Reporting Engine" />
+            </label>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="repIncludeAI" checked />
+              Include ML Forecasts &amp; IsolationForest Audit
+            </label>
+
+            <label>
+              Field Observations (Optional)
+              <textarea id="repNotes" rows="3" placeholder="e.g., Water seepage noted in Seam-III dip gallery..."></textarea>
+            </label>
+
+            <label>
+              Gemini API Key (Optional — works 100% offline without it)
+              <input type="password" id="repApiKey" placeholder="Leave blank for offline NLG" />
+            </label>
+
+            <button type="submit" class="btn-primary full-width">Generate Structured Report</button>
+          </form>
+        </aside>
+
+        <section class="card report-preview-card">
+          <div class="card-header">
+            <h3>Live Report Preview</h3>
+            <div class="export-actions" id="exportActions" style="display:none;">
+              <button class="btn-secondary" onclick="downloadReport('docx')">Download Word (.docx)</button>
+              <button class="btn-secondary" onclick="downloadReport('xlsx')">Download Excel (.xlsx)</button>
+              <button class="btn-secondary" onclick="downloadReport('json')">JSON</button>
+              <button class="btn-secondary" onclick="window.print()">Print / PDF</button>
+            </div>
+          </div>
+          <div id="reportPreview" class="report-preview-body">
+            <p class="muted">Select a template and click <strong>Generate Structured Report</strong> to build an official CMPDI/CIL report with real data, KPIs, tables, and AI recommendations.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- TAB 3: AI/ML PREDICTION LAB -->
+    <main id="tab-ml-lab" class="tab-panel">
+      <section class="grid-2">
+        <!-- GCV Predictor -->
+        <div class="card">
+          <div class="card-header">
+            <h3>Coal GCV &amp; Grade Predictor</h3>
+            <span class="tag" id="gcvMetricTag">RandomForestRegressor</span>
+          </div>
+          <form id="gcvForm" class="compact-form">
+            <div class="form-row-2">
+              <label>Moisture (%) <input type="number" step="0.1" id="gcvMoist" value="4.5" /></label>
+              <label>Ash (%) <input type="number" step="0.1" id="gcvAsh" value="28.0" /></label>
+            </div>
+            <div class="form-row-3">
+              <label>Volatile Matter (%) <input type="number" step="0.1" id="gcvVM" value="26.5" /></label>
+              <label>Depth (m) <input type="number" step="1" id="gcvDepth" value="160" /></label>
+              <label>Thickness (m) <input type="number" step="0.1" id="gcvThick" value="8.5" /></label>
+            </div>
+            <button type="submit" class="btn-primary">Predict Coal GCV &amp; Grade</button>
+          </form>
+          <div id="gcvResult" class="result-box"></div>
+        </div>
+
+        <!-- Safety Classifier -->
+        <div class="card">
+          <div class="card-header">
+            <h3>Mine Safety &amp; DGMS Risk Classifier</h3>
+            <span class="tag" id="safetyMetricTag">RandomForestClassifier</span>
+          </div>
+          <form id="safetyForm" class="compact-form">
+            <div class="form-row-3">
+              <label>RMR Score (0-100) <input type="number" step="1" id="sfRmr" value="41" /></label>
+              <label>Methane CH4 (%) <input type="number" step="0.05" id="sfCh4" value="0.85" /></label>
+              <label>CO (ppm) <input type="number" step="1" id="sfCo" value="24" /></label>
+            </div>
+            <div class="form-row-3">
+              <label>Depth (m) <input type="number" step="5" id="sfDepth" value="260" /></label>
+              <label>Water Seepage (LPM) <input type="number" step="10" id="sfSeep" value="550" /></label>
+              <label>Slope Angle (deg) <input type="number" step="1" id="sfSlope" value="45" /></label>
+            </div>
+            <button type="submit" class="btn-primary">Assess Geotechnical &amp; Gas Risk</button>
+          </form>
+          <div id="safetyResult" class="result-box"></div>
+        </div>
+      </section>
+
+      <section class="grid-2">
+        <!-- Production Forecaster -->
+        <div class="card">
+          <div class="card-header">
+            <h3>Subsidiary Production Forecaster</h3>
+            <span class="tag">Seasonal Ridge Regression</span>
+          </div>
+          <form id="forecastForm" class="inline-form">
+            <select id="fcSub">
+              <option value="MCL">MCL</option>
+              <option value="SECL">SECL</option>
+              <option value="NCL">NCL</option>
+              <option value="CCL">CCL</option>
+              <option value="BCCL">BCCL</option>
+              <option value="ECL">ECL</option>
+              <option value="WCL">WCL</option>
+            </select>
+            <select id="fcQuarters">
+              <option value="2">Next 2 Quarters</option>
+              <option value="4">Next 4 Quarters</option>
+              <option value="6">Next 6 Quarters</option>
+            </select>
+            <button type="submit" class="btn-primary">Run Forecast</button>
+          </form>
+          <div id="forecastResult" class="result-box"></div>
+        </div>
+
+        <!-- IsolationForest Anomalies -->
+        <div class="card">
+          <div class="card-header">
+            <h3>Core Log Anomaly Audit</h3>
+            <span class="tag">IsolationForest (Unsupervised)</span>
+          </div>
+          <p class="muted small">Automatically flags unusual borehole samples (extreme ash/GCV mismatch or poor core recovery) before UNFC reserve estimation.</p>
+          <div id="anomalyTableBox" class="table-scroll"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- TAB 4: DATA EXPLORER & CSV UPLOAD -->
+    <main id="tab-data-hub" class="tab-panel">
+      <section class="grid-2-narrow">
+        <div class="card">
+          <h3>Upload Custom Borehole / Mine CSV</h3>
+          <p class="muted small">Upload your own CSV to automatically compute Fixed Carbon, Mazumdar GCV, G1–G17 Coal Grades, and retrain all ML models live.</p>
+          <form id="uploadForm" class="compact-form">
+            <label>
+              Target Dataset
+              <select id="uploadType">
+                <option value="boreholes">Borehole Exploration Logs</option>
+                <option value="operations">Mining Operations Logs</option>
+                <option value="safety">Safety Sensor Logs</option>
+                <option value="environmental">Environmental Logs</option>
+              </select>
+            </label>
+            <label>
+              CSV File
+              <input type="file" id="uploadFile" accept=".csv" required />
+            </label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="submit" class="btn-primary">Upload &amp; Adapt CSV</button>
+              <button type="button" class="btn-secondary" onclick="resetDefaultData()">Restore Default Data</button>
+            </div>
+          </form>
+          <div id="uploadStatus" class="result-box"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Dataset Explorer</h3>
+            <div class="inline-form">
+              <select id="dataViewSelect">
+                <option value="boreholes">borehole_logs.csv</option>
+                <option value="operations">mining_operations.csv</option>
+                <option value="safety">safety_sensor_logs.csv</option>
+                <option value="environmental">environmental_logs.csv</option>
+              </select>
+              <button class="btn-secondary" onclick="loadDatasetTable()">Refresh</button>
+            </div>
+          </div>
+          <div id="datasetTableBox" class="table-scroll tall"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- TAB 5: COPILOT & ARCHITECTURE -->
+    <main id="tab-copilot" class="tab-panel">
+      <section class="grid-2" style="align-items:start;">
+        <div class="card">
+          <div class="card-header">
+            <h3>AI Geological &amp; Mining Copilot</h3>
+          </div>
+          <div class="quick-prompts">
+            <button class="chip" onclick="askPreset('Compare SECL and BCCL borehole GCV and ash content')">SECL vs BCCL Coal Quality</button>
+            <button class="chip" onclick="askPreset('What are the CMR 2017 methane and RMR safety thresholds?')">CMR 2017 Safety Rules</button>
+            <button class="chip" onclick="askPreset('How is Indian coal grade G1 to G17 classified and what is Mazumdar formula?')">G1-G17 &amp; Mazumdar Formula</button>
+            <button class="chip" onclick="askPreset('Which subsidiary has the highest coal production and how does monsoon affect Q3?')">Production &amp; Monsoon Impact</button>
+          </div>
+          <form id="copilotForm" class="compact-form">
+            <label>
+              Ask a Question about CIL Subsidiaries, Geology, Safety or Regulations
+              <textarea id="copilotQuestion" rows="3" placeholder="e.g., Summarize MCL Talcher coal quality and production..."></textarea>
+            </label>
+            <label>
+              API Key (Optional — works 100% offline)
+              <input type="password" id="copilotApiKey" placeholder="Optional" />
+            </label>
+            <button type="submit" class="btn-primary">Ask AI Copilot</button>
+          </form>
+          <div id="copilotAnswer" class="result-box"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header" id="archToggleHeader" onclick="toggleArchitecture()" style="cursor:pointer;margin-bottom:0;" title="Click to open/close System Architecture">
+            <h3>4-Layer System Architecture</h3>
+            <span class="tag" id="archToggleBadge">Click to Open ▸</span>
+          </div>
+          <div id="archBody" class="arch-stack" style="display:none;margin-top:14px;">
+            <div class="arch-layer">
+              <strong>Layer 1 — Data Ingestion &amp; Validation</strong>
+              <p>CSV/Excel borehole logs, mining production quarters, gas/RMR sensors, ESG metrics. Computes Fixed Carbon, Specific Gravity, and UNFC tonnage.</p>
+            </div>
+            <div class="arch-layer">
+              <strong>Layer 2 — Domain Rules &amp; Compliance Engine</strong>
+              <p>Implements Ministry of Coal G1–G17 grading, Mazumdar GCV formula, Stripping Ratio, and DGMS CMR 2017 safety thresholds.</p>
+            </div>
+            <div class="arch-layer">
+              <strong>Layer 3 — Scikit-Learn AI / ML &amp; RAG Engine</strong>
+              <p>RandomForestRegressor (GCV), RandomForestClassifier (Mine Safety), IsolationForest (Core Anomalies), Ridge Seasonal Forecaster, and Local RAG Copilot.</p>
+            </div>
+            <div class="arch-layer">
+              <strong>Layer 4 — Automated Multi-Format Reporting</strong>
+              <p>Synthesizes Geological (GR), Operations, Safety, and ESG reports into interactive web previews + downloadable Word (.docx), Excel (.xlsx), JSON, and PDF.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
