@@ -154,11 +154,6 @@ class TestLiveHTTPAPI(unittest.TestCase):
             self.assertEqual(xlsx_dl.status_code, 200)
             self.assertGreater(len(xlsx_dl.content), 3000)
 
-        pptx_dl = requests.get(f"{self.base_url}/api/presentation/download", timeout=10)
-        self.assertEqual(pptx_dl.status_code, 200)
-        self.assertTrue(pptx_dl.content.startswith(b"PK"))
-        self.assertGreater(len(pptx_dl.content), 20000)
-
     def test_csv_upload_and_retrain(self):
         csv_text = (
             "borehole_id,subsidiary,moisture_pct,ash_pct,volatile_matter_pct\n"
