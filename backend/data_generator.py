@@ -217,7 +217,10 @@ def generate_environmental_dataset(seed: int = 42) -> pd.DataFrame:
 
 def ensure_sample_datasets() -> Dict[str, pd.DataFrame]:
     """Ensure CSV files exist under data/ and load them as DataFrames."""
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    try:
+        DATA_DIR.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        pass
     paths = {
         "boreholes": DATA_DIR / "borehole_logs.csv",
         "operations": DATA_DIR / "mining_operations.csv",
@@ -234,7 +237,10 @@ def ensure_sample_datasets() -> Dict[str, pd.DataFrame]:
     for key, path in paths.items():
         if not path.exists():
             df = generators[key]()
-            df.to_csv(path, index=False)
+            try:
+                df.to_csv(path, index=False)
+            except OSError:
+                pass
         else:
             df = pd.read_csv(path)
         datasets[key] = df
