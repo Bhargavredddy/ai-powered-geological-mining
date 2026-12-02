@@ -11,9 +11,9 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 import openpyxl
 from openpyxl.styles import Font, PatternFill
 import pandas as pd
-import requests
 
 from backend.domain_logic import CIL_SUBSIDIARIES, estimate_unfc_tonnage_mt
+from backend.llm_client import call_llm
 from backend.ml_engine import MiningMLEngine
 
 
@@ -32,23 +32,13 @@ def _filter_sub(df: pd.DataFrame, subsidiary: str) -> pd.DataFrame:
 
 
 def _polish_summary_with_llm(summary: str, report_title: str, api_key: Optional[str]) -> tuple[str, str]:
-    if not api_key or not api_key.strip():
-        return summary, "CMPDI Deterministic NLG + Scikit-Learn Analytics"
-    try:
-        prompt = (
-            f"Rewrite this {report_title} executive summary into crisp, formal Coal India Limited / CMPDI "
-            f"technical prose while preserving all exact numbers:\n\n{summary}"
-        )
-        resp = requests.post(
-            f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={api_key.strip()}",
-            json={"contents": [{"parts": [{"text": prompt}]}]},
-            timeout=12,
-        )
-        if resp.status_code == 200:
-            text = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
-            return text.strip(), "Gemini LLM NLG + Scikit-Learn Analytics"
-    except Exception:
-        pass
+    prompt = (
+        f"Rewrite this {report_title} executive summary into crisp, formal Coal India Limited / CMPDI "
+        f"technical prose while preserving all exact numbers:\n\n{summary}"
+    )
+    text, mode = call_llm(prompt, explicit_key=api_key)
+    if text:
+        return text, f"{mode} + Scikit-Learn Analytics"
     return summary, "CMPDI Deterministic NLG + Scikit-Learn Analytics"
 
 

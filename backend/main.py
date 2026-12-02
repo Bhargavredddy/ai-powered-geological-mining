@@ -13,6 +13,7 @@ import pandas as pd
 from backend.csv_adapter import adapt_uploaded_csv
 from backend.data_generator import ensure_sample_datasets
 from backend.domain_logic import CIL_SUBSIDIARIES
+from backend.llm_client import is_llm_configured
 from backend.ml_engine import MiningMLEngine
 from backend.models import (
     CopilotQueryRequest,
@@ -54,6 +55,7 @@ def health_check() -> Dict[str, Any]:
         "status": "ok",
         "datasets_loaded": {k: len(v) for k, v in DATASETS.items()},
         "model_metrics": ML_ENGINE.model_metrics,
+        "llm_status": is_llm_configured(),
     }
 
 

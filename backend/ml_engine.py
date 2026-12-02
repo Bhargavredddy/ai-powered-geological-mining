@@ -18,6 +18,7 @@ from backend.domain_logic import (
     evaluate_dgms_safety_rules,
     mazumdar_gcv_estimate,
 )
+from backend.llm_client import call_llm
 
 
 class MiningMLEngine:
@@ -602,6 +603,42 @@ class MiningMLEngine:
             target_order.remove(utype)
             target_order.insert(0, utype)
 
+        # 0. Count / "how many" or Safety Yes/No natural-language queries
+        if any(p in q_lower for p in ("how many", "number of", "total rows", "total records")):
+            target_ds = upload_meta["dataset_type"] if upload_meta else (
+                "safety" if any(k in q_lower for k in ("sensor", "alert", "critical", "safety", "methane")) else
+                "operations" if any(k in q_lower for k in ("quarter", "operation")) else
+                "boreholes"
+            )
+            df_t = datasets[target_ds]
+            if signals["mentioned_subs"] and "subsidiary" in df_t.columns:
+                df_t = df_t[df_t["subsidiary"].isin(signals["mentioned_subs"])]
+            if "critical" in q_lower and "risk_level" in df_t.columns:
+                cnt = int((df_t["risk_level"] == "Critical").sum())
+                return f"There are **{cnt} Critical** risk records in `{target_ds}` (out of {len(df_t)} rows checked)."
+            if "high" in q_lower and "risk_level" in df_t.columns:
+                cnt = int(df_t["risk_level"].isin(["High", "Critical"]).sum())
+                return f"There are **{cnt} High/Critical** risk records in `{target_ds}` (out of {len(df_t)} rows checked)."
+            return f"There are **{len(df_t)} rows** in `{target_ds}`" + (f" for {', '.join(signals['mentioned_subs'])}." if signals["mentioned_subs"] else ".")
+
+        if any(p in q_lower for p in ("is it safe", "safe or", "mine safe", "any danger", "any risk", "is safe")) or (
+            "safe" in signals["all_tokens"] and signals["mentioned_subs"]
+        ):
+            sf_df = datasets["safety"]
+            if signals["mentioned_subs"]:
+                sf_df = sf_df[sf_df["subsidiary"].isin(signals["mentioned_subs"])]
+            if not sf_df.empty:
+                crit = int((sf_df["risk_level"] == "Critical").sum())
+                high = int((sf_df["risk_level"] == "High").sum())
+                max_ch4 = float(sf_df["methane_pct"].max())
+                min_rmr = float(sf_df["rmr_score"].min())
+                status_word = "Caution / Action Required" if (crit + high) > 0 else "Safe (Within Limits)"
+                return (
+                    f"**Safety Status — {status_word}:** Across {len(sf_df)} monitored nodes, "
+                    f"there are **{crit} Critical** and **{high} High** risk alerts "
+                    f"(peak Methane **CH4 = {max_ch4}%**, lowest **RMR = {min_rmr}**)."
+                )
+
         # 1. Uploaded / Active CSV Overview Summary
         if signals["is_csv_summary"] and (upload_meta or "csv" in q_lower or "uploaded" in q_lower):
             ds_name = upload_meta["dataset_type"] if upload_meta else target_order[0]
@@ -874,33 +911,37 @@ class MiningMLEngine:
             csv_answer = self._answer_from_csv_dynamically(question, signals, active_datasets, active_upload_meta)
             live_summary = csv_answer or self._summarize_live_analytics(question, signals, active_datasets)
 
-        # Optional live Gemini API call grounded in live CSV computation + retrieved RAG chunks
-        if llm_api_key and llm_api_key.strip():
-            context_block = "\n".join([f"- {r['topic']}: {r['excerpt']}" for r in retrieved])
-            if live_summary:
-                context_block = f"Computed CSV Result:\n{live_summary}\n\nRetrieved Records:\n{context_block}"
-            prompt = (
-                "You are a CMPDI/Coal India Limited Geological & Mining AI Copilot. "
-                "Answer concisely using the computed CSV results and retrieved records below.\n\n"
-                f"{context_block}\n\nQuestion: {question}"
-            )
-            try:
-                resp = requests.post(
-                    f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={llm_api_key.strip()}",
-                    json={"contents": [{"parts": [{"text": prompt}]}]},
-                    timeout=12,
-                )
-                if resp.status_code == 200:
-                    data = resp.json()
-                    text = data["candidates"][0]["content"]["parts"][0]["text"]
-                    return {
-                        "answer": text,
-                        "keywords_used": signals["keywords"],
-                        "mode": "Live LLM + Adaptive CSV RAG",
-                        "sources": retrieved,
-                    }
-            except Exception:
-                pass
+        # Build rich CSV-grounded context packet and call LLM API if configured (UI key or env var)
+        target_ds_name = active_upload_meta["dataset_type"] if active_upload_meta else (
+            "safety" if any(k in question.lower() for k in ("safe", "methane", "ch4", "rmr", "co", "risk", "cmr")) else
+            "operations" if any(k in question.lower() for k in ("production", "output", "stripping", "overburden", "quarter", "monsoon")) else
+            "environmental" if any(k in question.lower() for k in ("pm10", "dust", "water", "reclamation", "sapling", "esg")) else
+            "boreholes"
+        )
+        target_df = active_datasets[target_ds_name]
+        if signals["mentioned_subs"] and "subsidiary" in target_df.columns:
+            sub_df = target_df[target_df["subsidiary"].isin(signals["mentioned_subs"])]
+            if not sub_df.empty:
+                target_df = sub_df
+
+        sample_rows_json = target_df.head(12).to_dict(orient="records")
+        retrieved_block = "\n".join([f"- {r['topic']}: {r['excerpt']}" for r in retrieved])
+        prompt = (
+            f"User Question: {question}\n\n"
+            f"Active Dataset: '{target_ds_name}' ({len(target_df)} rows, columns: {list(target_df.columns)})\n"
+            f"Pre-computed CSV Analytics:\n{live_summary or 'None'}\n\n"
+            f"Retrieved RAG Knowledge & Records:\n{retrieved_block}\n\n"
+            f"Sample/Matching CSV Rows (JSON):\n{sample_rows_json}\n\n"
+            "Instructions: Adapt directly to the user's exact words and intent. Give a direct, clear answer grounded strictly in the CSV data above."
+        )
+        llm_text, llm_mode = call_llm(prompt, explicit_key=llm_api_key)
+        if llm_text:
+            return {
+                "answer": llm_text,
+                "keywords_used": signals["keywords"],
+                "mode": llm_mode,
+                "sources": retrieved,
+            }
 
         # Sentence-level keyword-extractive summarization over retrieved RAG chunks (including CSV rows!)
         kw_set = set(signals["keywords"]) | set(re.findall(r"[a-z0-9]+", signals["expanded_query"].lower()))

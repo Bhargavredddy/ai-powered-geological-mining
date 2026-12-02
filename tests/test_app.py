@@ -6,6 +6,8 @@ import threading
 import time
 import unittest
 
+from unittest.mock import patch
+
 import requests
 import uvicorn
 
@@ -16,7 +18,8 @@ from backend.domain_logic import (
     evaluate_dgms_safety_rules,
     mazumdar_gcv_estimate,
 )
-from backend.main import app
+from backend.llm_client import resolve_api_key_and_provider
+from backend.main import ML_ENGINE, app
 
 
 def _find_free_port() -> int:
@@ -50,6 +53,16 @@ class TestDomainLogic(unittest.TestCase):
         )
         self.assertFalse(danger["compliant"])
         self.assertGreaterEqual(len(danger["alerts"]), 4)
+
+    def test_llm_provider_detection_and_mocked_call(self):
+        self.assertEqual(resolve_api_key_and_provider("AIzaSampleKey"), ("AIzaSampleKey", "gemini"))
+        self.assertEqual(resolve_api_key_and_provider("gsk_SampleKey"), ("gsk_SampleKey", "groq"))
+        self.assertEqual(resolve_api_key_and_provider("sk-SampleKey"), ("sk-SampleKey", "openai"))
+
+        with patch("backend.ml_engine.call_llm", return_value=("Adapted API answer for SECL", "Gemini (gemini-2.5-flash) + Adaptive CSV RAG")):
+            res = ML_ENGINE.answer_copilot_query("How safe is SECL right now?", llm_api_key="AIzaTest")
+            self.assertEqual(res["answer"], "Adapted API answer for SECL")
+            self.assertIn("Gemini", res["mode"])
 
 
 class TestLiveHTTPAPI(unittest.TestCase):
@@ -161,6 +174,22 @@ class TestLiveHTTPAPI(unittest.TestCase):
         )
         self.assertEqual(cop_miss.status_code, 200)
         self.assertIn("No exact match", cop_miss.json()["answer"])
+
+        cop_nl_safe = requests.post(
+            f"{self.base_url}/api/copilot/query",
+            json={"question": "Is BCCL safe?"},
+            timeout=5,
+        )
+        self.assertEqual(cop_nl_safe.status_code, 200)
+        self.assertIn("Safety Status", cop_nl_safe.json()["answer"])
+
+        cop_nl_count = requests.post(
+            f"{self.base_url}/api/copilot/query",
+            json={"question": "How many critical alerts in SECL?"},
+            timeout=5,
+        )
+        self.assertEqual(cop_nl_count.status_code, 200)
+        self.assertIn("Critical", cop_nl_count.json()["answer"])
 
         for rtype in ("geological", "operations", "safety", "environmental"):
             rep = requests.post(
