@@ -164,12 +164,21 @@ async def upload_borehole_csv(
     df, adaptation = adapt_uploaded_csv(raw_df, dataset_type)
 
     DATASETS[dataset_type] = df
-    metrics = ML_ENGINE.retrain_all(DATASETS)
+    upload_meta = {
+        "dataset_type": dataset_type,
+        "filename": file.filename or "uploaded.csv",
+        "original_columns": adaptation["original_columns"],
+    }
+    metrics = ML_ENGINE.retrain_all(DATASETS, upload_meta=upload_meta)
     return {
         "message": f"Adapted and ingested {len(df)} rows into '{dataset_type}' and retrained AI models.",
         "rows": int(len(df)),
         "adaptation": adaptation,
         "model_metrics": metrics,
+        "uploaded_context": {
+            **upload_meta,
+            "rows": df.head(250).fillna("").to_dict(orient="records"),
+        },
     }
 
 
@@ -179,7 +188,7 @@ def reset_datasets() -> Dict[str, Any]:
     reloaded = ensure_sample_datasets()
     DATASETS.clear()
     DATASETS.update(reloaded)
-    metrics = ML_ENGINE.retrain_all(DATASETS)
+    metrics = ML_ENGINE.retrain_all(DATASETS, upload_meta=None)
     return {
         "message": "Restored default CMPDI/CIL datasets and retrained AI models.",
         "datasets_loaded": {k: len(v) for k, v in DATASETS.items()},
@@ -224,6 +233,7 @@ def query_copilot(req: CopilotQueryRequest) -> Dict[str, Any]:
         question=req.question,
         subsidiary=req.subsidiary,
         llm_api_key=req.llm_api_key,
+        uploaded_context=req.uploaded_context,
     )
 
 

@@ -305,11 +305,12 @@
         <div class="card">
           <div class="card-header">
             <h3>AI Geological &amp; Mining Copilot</h3>
+            <span class="tag" id="copilotCsvBadge">Using Default CIL Data</span>
           </div>
           <div class="quick-prompts">
+            <button class="chip" onclick="askPreset('Summarize the uploaded CSV data and key metrics')">Summarize Active CSV</button>
             <button class="chip" onclick="askPreset('Compare SECL and BCCL borehole GCV and ash content')">SECL vs BCCL Coal Quality</button>
             <button class="chip" onclick="askPreset('What are the CMR 2017 methane and RMR safety thresholds?')">CMR 2017 Safety Rules</button>
-            <button class="chip" onclick="askPreset('How is Indian coal grade G1 to G17 classified and what is Mazumdar formula?')">G1-G17 &amp; Mazumdar Formula</button>
             <button class="chip" onclick="askPreset('Which subsidiary has the highest coal production and how does monsoon affect Q3?')">Production &amp; Monsoon Impact</button>
           </div>
           <form id="copilotForm" class="compact-form">

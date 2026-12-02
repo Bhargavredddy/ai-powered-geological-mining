@@ -208,11 +208,11 @@ class TestLiveHTTPAPI(unittest.TestCase):
         self.assertGreater(reset_res.json()["datasets_loaded"]["boreholes"], 100)
 
     def test_flexible_arbitrary_csv_adaptation(self):
-        # Missing all 5 canonical column names + small row count + custom column
+        # Missing all 5 canonical column names + small row count + custom columns
         weird_csv = (
-            "Company,Ash%,Moisture%,CustomNote\n"
-            "BCCL,21.5%,2.4%,Good coking seam\n"
-            "SECL,34.0%,5.8%,Thick thermal seam\n"
+            "Company,District,Ash%,Moisture%,Sulfur_Pct,CustomNote\n"
+            "BCCL,Dhanbad,21.5%,2.4%,0.85,Good coking seam\n"
+            "SECL,Korba,34.0%,5.8%,1.45,Thick thermal seam\n"
         )
         files = {"file": ("custom.csv", io.BytesIO(weird_csv.encode("utf-8")), "text/csv")}
         res = requests.post(
@@ -227,11 +227,42 @@ class TestLiveHTTPAPI(unittest.TestCase):
         self.assertIn("Company", payload["adaptation"]["mapped_columns"])
         self.assertIn("gcv_kcal_kg", payload["adaptation"]["derived_columns"])
         self.assertIn("borehole_id", payload["adaptation"]["defaulted_columns"])
+        uploaded_ctx = payload["uploaded_context"]
 
         ds = requests.get(f"{self.base_url}/api/datasets/boreholes", timeout=5).json()
         self.assertIn("CustomNote", ds["columns"])
 
+        # Verify Copilot adapts dynamically to the uploaded CSV's custom columns & row values
+        q_sum = requests.post(
+            f"{self.base_url}/api/copilot/query",
+            json={"question": "Summarize the uploaded CSV"},
+            timeout=5,
+        ).json()
+        self.assertIn("custom.csv", q_sum["answer"])
+        self.assertIn("Sulfur_Pct", q_sum["answer"])
+
+        q_col = requests.post(
+            f"{self.base_url}/api/copilot/query",
+            json={"question": "What is the average Sulfur_Pct?"},
+            timeout=5,
+        ).json()
+        self.assertIn("1.15", q_col["answer"])
+
+        q_row = requests.post(
+            f"{self.base_url}/api/copilot/query",
+            json={"question": "Tell me about Dhanbad"},
+            timeout=5,
+        ).json()
+        self.assertIn("Good coking seam", q_row["answer"])
+
+        # Reset backend datasets, then verify stateless uploaded_context still answers from custom CSV
         requests.post(f"{self.base_url}/api/datasets/reset", timeout=10)
+        q_stateless = requests.post(
+            f"{self.base_url}/api/copilot/query",
+            json={"question": "Tell me about Dhanbad", "uploaded_context": uploaded_ctx},
+            timeout=5,
+        ).json()
+        self.assertIn("Good coking seam", q_stateless["answer"])
 
 
 if __name__ == "__main__":

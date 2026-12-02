@@ -1,9 +1,16 @@
 let currentReportId = null;
+let uploadedCsvContext = null;
+
+try {
+  const savedCtx = sessionStorage.getItem("uploadedCsvContext");
+  if (savedCtx) uploadedCsvContext = JSON.parse(savedCtx);
+} catch (_) {}
 
 document.addEventListener("DOMContentLoaded", () => {
   initTabs();
   loadHealthAndOverview();
   loadDatasetTable();
+  updateCopilotCsvBadge();
 
   document.getElementById("globalSubsidiary").addEventListener("change", (e) => {
     const val = e.target.value;
@@ -368,6 +375,13 @@ async function handleCsvUpload(e) {
       <span class="small muted"><strong>Auto-computed:</strong> ${derivedList}</span><br/>
       <span class="small muted"><strong>Safe defaults applied:</strong> ${defaultedList}</span>`;
     document.getElementById("dataViewSelect").value = targetDs;
+    if (res.uploaded_context) {
+      uploadedCsvContext = res.uploaded_context;
+      try {
+        sessionStorage.setItem("uploadedCsvContext", JSON.stringify(uploadedCsvContext));
+      } catch (_) {}
+      updateCopilotCsvBadge();
+    }
     loadHealthAndOverview();
     loadDatasetTable();
   } catch (err) {
@@ -378,9 +392,24 @@ async function handleCsvUpload(e) {
 async function resetDefaultData() {
   const status = document.getElementById("uploadStatus");
   const res = await apiJson("/api/datasets/reset", { method: "POST" });
+  uploadedCsvContext = null;
+  try {
+    sessionStorage.removeItem("uploadedCsvContext");
+  } catch (_) {}
+  updateCopilotCsvBadge();
   status.innerHTML = `<strong>Restored:</strong> ${res.message}`;
   loadHealthAndOverview();
   loadDatasetTable();
+}
+
+function updateCopilotCsvBadge() {
+  const badge = document.getElementById("copilotCsvBadge");
+  if (!badge) return;
+  if (uploadedCsvContext && uploadedCsvContext.filename) {
+    badge.textContent = `Adapted to: ${uploadedCsvContext.filename}`;
+  } else {
+    badge.textContent = "Using Default CIL Data";
+  }
 }
 
 function toggleArchitecture() {
@@ -409,7 +438,12 @@ async function handleCopilot(e) {
   const res = await apiJson("/api/copilot/query", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ question: q, subsidiary: sub, llm_api_key: key }),
+    body: JSON.stringify({
+      question: q,
+      subsidiary: sub,
+      llm_api_key: key,
+      uploaded_context: uploadedCsvContext,
+    }),
   });
 
   const formatted = res.answer.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br/>");

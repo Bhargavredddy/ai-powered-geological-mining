@@ -30,6 +30,10 @@ class CopilotQueryRequest(BaseModel):
     question: str = Field(..., min_length=2, description="Natural language question")
     subsidiary: Optional[str] = Field(None, description="Optional subsidiary filter")
     llm_api_key: Optional[str] = Field(None, description="Optional Gemini/OpenAI API key")
+    uploaded_context: Optional[Dict[str, Any]] = Field(
+        None,
+        description="Optional client-persisted uploaded CSV context for stateless serverless environments",
+    )
 
 
 class ReportGenerationRequest(BaseModel):
