@@ -413,7 +413,14 @@ async function handleCopilot(e) {
   });
 
   const formatted = res.answer.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br/>");
-  box.innerHTML = `<div class="small muted" style="margin-bottom:6px">Mode: ${res.mode}</div>${formatted}`;
+  const kws = (res.keywords_used || []).slice(0, 8).join(", ") || "none";
+  const srcs = (res.sources || [])
+    .map((s) => `<li><strong>${s.topic}</strong> (relevance: ${(s.relevance * 100).toFixed(0)}%)</li>`)
+    .join("");
+  box.innerHTML = `
+    <div class="small muted" style="margin-bottom:6px">Keywords: ${kws}</div>
+    <div>${formatted}</div>
+    ${srcs ? `<div class="small muted" style="margin-top:10px;border-top:1px solid #2b384e;padding-top:8px;"><strong>Retrieved RAG Sources:</strong><ul style="padding-left:18px;margin-top:4px">${srcs}</ul></div>` : ""}`;
 }
 
 function renderHtmlTable(rows) {

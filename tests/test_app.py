@@ -129,13 +129,38 @@ class TestLiveHTTPAPI(unittest.TestCase):
         self.assertEqual(len(fc_resp.json()["forecasts"]), 3)
 
     def test_copilot_and_report_exports(self):
-        cop = requests.post(
+        cop_safety = requests.post(
             f"{self.base_url}/api/copilot/query",
             json={"question": "What is CMR 2017 methane threshold?"},
             timeout=5,
         )
-        self.assertEqual(cop.status_code, 200)
-        self.assertIn("1.25%", cop.json()["answer"])
+        self.assertEqual(cop_safety.status_code, 200)
+        self.assertIn("1.25%", cop_safety.json()["answer"])
+
+        cop_cmp = requests.post(
+            f"{self.base_url}/api/copilot/query",
+            json={"question": "Compare SECL and BCCL borehole GCV and ash"},
+            timeout=5,
+        )
+        self.assertEqual(cop_cmp.status_code, 200)
+        self.assertIn("Comparison (BCCL vs SECL)", cop_cmp.json()["answer"])
+
+        cop_rank = requests.post(
+            f"{self.base_url}/api/copilot/query",
+            json={"question": "Which subsidiary has the highest coal production?"},
+            timeout=5,
+        )
+        self.assertEqual(cop_rank.status_code, 200)
+        self.assertIn("Highest Coal Production Ranking", cop_rank.json()["answer"])
+        self.assertNotEqual(cop_cmp.json()["answer"], cop_rank.json()["answer"])
+
+        cop_miss = requests.post(
+            f"{self.base_url}/api/copilot/query",
+            json={"question": "xyzzyqwerty999"},
+            timeout=5,
+        )
+        self.assertEqual(cop_miss.status_code, 200)
+        self.assertIn("No exact match", cop_miss.json()["answer"])
 
         for rtype in ("geological", "operations", "safety", "environmental"):
             rep = requests.post(
